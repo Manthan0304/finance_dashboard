@@ -1,0 +1,98 @@
+// DASHBOARD ENDPOINTS - Authenticated users
+
+// ====================================================================
+// GET /dashboard/recent-activity - Get Recent Transactions
+// ====================================================================
+// Description: Get recently created financial records
+// Method: GET
+// URL: http://localhost:8080/api/dashboard/recent-activity
+// Authorization: Required (any authenticated user)
+
+{
+  "name": "Recent Activity",
+  "description": "Get recent financial transactions",
+  "method": "GET",
+  "url": "http://localhost:8080/api/dashboard/recent-activity",
+  "headers": {
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "query_parameters": {
+    "limit": "Number of records to return (default: 10, max: 50)"
+  },
+  "example_requests": [
+    "http://localhost:8080/api/dashboard/recent-activity",
+    "http://localhost:8080/api/dashboard/recent-activity?limit=20",
+    "http://localhost:8080/api/dashboard/recent-activity?limit=5"
+  ],
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "data": [
+        {
+          "id": 12,
+          "amount": 2000.00,
+          "type": "INCOME",
+          "category": "Freelance",
+          "description": "Freelance project payment",
+          "date": "2026-04-05",
+          "createdAt": "2026-04-05T14:30:00Z"
+        },
+        {
+          "id": 11,
+          "amount": 500.00,
+          "type": "EXPENSE",
+          "category": "Utilities",
+          "description": "Electricity bill",
+          "date": "2026-04-04",
+          "createdAt": "2026-04-04T09:15:00Z"
+        },
+        {
+          "id": 10,
+          "amount": 1500.00,
+          "type": "EXPENSE",
+          "category": "Food",
+          "description": "Monthly grocery shopping",
+          "date": "2026-04-03",
+          "createdAt": "2026-04-03T18:45:00Z"
+        },
+        {
+          "id": 9,
+          "amount": 5000.00,
+          "type": "INCOME",
+          "category": "Salary",
+          "description": "Monthly salary payment",
+          "date": "2026-04-01",
+          "createdAt": "2026-04-01T10:00:00Z"
+        }
+      ]
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 400,
+      "scenario": "Invalid limit parameter",
+      "body": {
+        "status": "error",
+        "message": "Limit must be between 1 and 50"
+      }
+    }
+  ],
+  "notes": [
+    "Requires authentication",
+    "Returns most recently created records (by createdAt timestamp)",
+    "Non-ADMIN users see only their own records",
+    "ADMIN users see all records",
+    "Default limit is 10, maximum is 50",
+    "Useful for activity feed on dashboard"
+  ]
+}
+

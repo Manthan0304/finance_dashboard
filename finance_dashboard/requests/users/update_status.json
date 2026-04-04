@@ -1,0 +1,86 @@
+// USER ENDPOINTS - ADMIN ONLY
+
+// ====================================================================
+// PATCH /users/{id}/status - Update User Status
+// ====================================================================
+// Description: Change user account status (ACTIVE, INACTIVE, SUSPENDED)
+// Method: PATCH
+// URL: http://localhost:8080/api/users/{id}/status
+// Authorization: Required (ADMIN role)
+
+{
+  "name": "Update User Status",
+  "description": "Change user account status",
+  "method": "PATCH",
+  "url": "http://localhost:8080/api/users/{id}/status",
+  "headers": {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "path_parameters": {
+    "id": "User ID (numeric, required)"
+  },
+  "request": {
+    "status": "SUSPENDED"
+  },
+  "valid_status_values": ["ACTIVE", "INACTIVE", "SUSPENDED"],
+  "status_meanings": {
+    "ACTIVE": "User account is active and can login",
+    "INACTIVE": "User account is inactive, cannot login",
+    "SUSPENDED": "User account is suspended (disciplinary action)"
+  },
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "message": "User status updated successfully",
+      "data": {
+        "id": 1,
+        "email": "user@example.com",
+        "name": "John Doe",
+        "status": "SUSPENDED",
+        "updatedAt": "2026-04-05T16:15:00Z"
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 403,
+      "scenario": "User doesn't have ADMIN role",
+      "body": {
+        "status": "error",
+        "message": "Forbidden: You don't have permission to access this resource"
+      }
+    },
+    {
+      "status_code": 404,
+      "scenario": "User with given ID not found",
+      "body": {
+        "status": "error",
+        "message": "User with ID 999 not found"
+      }
+    },
+    {
+      "status_code": 400,
+      "scenario": "Invalid status value",
+      "body": {
+        "status": "error",
+        "message": "Invalid status value. Must be one of: ACTIVE, INACTIVE, SUSPENDED"
+      }
+    }
+  ],
+  "notes": [
+    "Requires ADMIN role authorization",
+    "Suspended users cannot login",
+    "Status changes are immediately effective"
+  ]
+}
+

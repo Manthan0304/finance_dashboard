@@ -1,0 +1,80 @@
+// DASHBOARD ENDPOINTS - Authenticated users
+
+// ====================================================================
+// GET /dashboard/summary - Get Financial Summary
+// ====================================================================
+// Description: Get dashboard summary with income, expense, and balance
+// Method: GET
+// URL: http://localhost:8080/api/dashboard/summary
+// Authorization: Required (any authenticated user)
+
+{
+  "name": "Dashboard Summary",
+  "description": "Get financial summary: total income, expenses, and net balance",
+  "method": "GET",
+  "url": "http://localhost:8080/api/dashboard/summary",
+  "headers": {
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "query_parameters": {
+    "startDate": "YYYY-MM-DD (optional, default: 1 year ago)",
+    "endDate": "YYYY-MM-DD (optional, default: today)"
+  },
+  "example_requests": [
+    "http://localhost:8080/api/dashboard/summary",
+    "http://localhost:8080/api/dashboard/summary?startDate=2026-01-01&endDate=2026-04-05",
+    "http://localhost:8080/api/dashboard/summary?startDate=2026-03-01"
+  ],
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "totalIncome": 15000.00,
+        "totalExpense": 8500.00,
+        "netBalance": 6500.00,
+        "totalTransactions": 12,
+        "incomeCount": 7,
+        "expenseCount": 5,
+        "periodStart": "2026-04-05",
+        "periodEnd": "2026-04-05"
+      }
+    }
+  },
+  "response_field_descriptions": {
+    "totalIncome": "Sum of all INCOME records in the period",
+    "totalExpense": "Sum of all EXPENSE records in the period",
+    "netBalance": "totalIncome - totalExpense",
+    "totalTransactions": "Total count of records (income + expense)",
+    "incomeCount": "Number of INCOME records",
+    "expenseCount": "Number of EXPENSE records",
+    "periodStart": "Start date of the period",
+    "periodEnd": "End date of the period"
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 400,
+      "scenario": "Invalid date format",
+      "body": {
+        "status": "error",
+        "message": "Invalid date format. Use YYYY-MM-DD"
+      }
+    }
+  ],
+  "notes": [
+    "Requires authentication",
+    "Non-ADMIN users see only their own records",
+    "ADMIN users see all records",
+    "If no date range specified, shows last 1 year",
+    "Net balance can be negative (more expenses than income)"
+  ]
+}
+

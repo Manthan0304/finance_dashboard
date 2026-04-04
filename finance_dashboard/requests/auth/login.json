@@ -1,0 +1,76 @@
+// AUTH ENDPOINTS - Login with email and password to receive JWT token
+
+// ====================================================================
+// POST /auth/login - User Login
+// ====================================================================
+// Description: Authenticate user with email and password, receive JWT tokens
+// Method: POST
+// URL: http://localhost:8080/api/auth/login
+// Authorization: None required
+
+{
+  "name": "Login",
+  "description": "Authenticate user and receive access token",
+  "method": "POST",
+  "url": "http://localhost:8080/api/auth/login",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "request": {
+    "email": "user@example.com",
+    "password": "YourPassword123!"
+  },
+  "validation": {
+    "email": "Must be valid email format, non-empty",
+    "password": "Minimum 8 characters, must contain uppercase, lowercase, digit"
+  },
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "message": "Login successful",
+      "data": {
+        "accessToken": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJyb2xlIjoiQU5BTFlTVCIsIm5hbWUiOiJKb2huIERvZSIsImlhdCI6MTcxMjI1MDAwMCwiZXhwIjoxNzEyMzM2NDAwfQ.signature",
+        "refreshToken": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3MTIyNTAwMDAsImV4cCI6MTcxMjkzNjQwMH0.signature",
+        "user": {
+          "id": 1,
+          "email": "user@example.com",
+          "name": "John Doe",
+          "role": "ANALYST",
+          "status": "ACTIVE"
+        }
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Invalid email or password",
+      "body": {
+        "status": "error",
+        "message": "Invalid email or password"
+      }
+    },
+    {
+      "status_code": 400,
+      "scenario": "Validation error - missing fields",
+      "body": {
+        "status": "error",
+        "message": "Validation failed",
+        "errors": [
+          {
+            "field": "email",
+            "message": "Email is required"
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Access token expires in 24 hours",
+    "Refresh token expires in 7 days",
+    "Store the accessToken in local storage for subsequent requests",
+    "Include token in Authorization header: Bearer <accessToken>"
+  ]
+}
+

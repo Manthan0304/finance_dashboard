@@ -1,0 +1,69 @@
+// USER ENDPOINTS - ADMIN ONLY
+
+// ====================================================================
+// GET /users/{id} - Get User by ID
+// ====================================================================
+// Description: Retrieve a specific user's details
+// Method: GET
+// URL: http://localhost:8080/api/users/{id}
+// Authorization: Required (ADMIN role)
+
+{
+  "name": "Get User by ID",
+  "description": "Retrieve detailed information for a specific user",
+  "method": "GET",
+  "url": "http://localhost:8080/api/users/{id}",
+  "headers": {
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "path_parameters": {
+    "id": "User ID (numeric, required)"
+  },
+  "example_request": "http://localhost:8080/api/users/1",
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "id": 1,
+        "email": "user@example.com",
+        "name": "John Doe",
+        "role": "ADMIN",
+        "status": "ACTIVE",
+        "createdAt": "2026-04-01T10:00:00Z",
+        "updatedAt": "2026-04-05T15:30:00Z"
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 403,
+      "scenario": "User doesn't have ADMIN role",
+      "body": {
+        "status": "error",
+        "message": "Forbidden: You don't have permission to access this resource"
+      }
+    },
+    {
+      "status_code": 404,
+      "scenario": "User with given ID not found",
+      "body": {
+        "status": "error",
+        "message": "User with ID 999 not found"
+      }
+    }
+  ],
+  "notes": [
+    "Requires ADMIN role authorization",
+    "Returns 404 if user doesn't exist or is deleted"
+  ]
+}
+

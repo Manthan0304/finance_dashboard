@@ -1,0 +1,93 @@
+// USER ENDPOINTS - ADMIN ONLY
+
+// ====================================================================
+// GET /users - List All Users (with pagination)
+// ====================================================================
+// Description: Retrieve all users with pagination support
+// Method: GET
+// URL: http://localhost:8080/api/users
+// Authorization: Required (ADMIN role)
+
+{
+  "name": "List Users",
+  "description": "Get all users with optional pagination and sorting",
+  "method": "GET",
+  "url": "http://localhost:8080/api/users",
+  "headers": {
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "query_parameters": {
+    "page": "0 (zero-indexed page number, default: 0)",
+    "size": "10 (records per page, default: 10, max: 100)",
+    "sort": "created_at,desc (field and direction, format: field,asc|desc)"
+  },
+  "example_request": "http://localhost:8080/api/users?page=0&size=10&sort=created_at,desc",
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "data": [
+        {
+          "id": 1,
+          "email": "admin@example.com",
+          "name": "Admin User",
+          "role": "ADMIN",
+          "status": "ACTIVE",
+          "createdAt": "2026-04-01T10:00:00Z",
+          "updatedAt": "2026-04-05T15:30:00Z"
+        },
+        {
+          "id": 2,
+          "email": "analyst@example.com",
+          "name": "Jane Smith",
+          "role": "ANALYST",
+          "status": "ACTIVE",
+          "createdAt": "2026-04-02T12:30:00Z",
+          "updatedAt": "2026-04-05T10:00:00Z"
+        },
+        {
+          "id": 3,
+          "email": "viewer@example.com",
+          "name": "View Only User",
+          "role": "VIEWER",
+          "status": "INACTIVE",
+          "createdAt": "2026-04-03T08:15:00Z",
+          "updatedAt": "2026-04-04T14:20:00Z"
+        }
+      ],
+      "pagination": {
+        "totalElements": 3,
+        "totalPages": 1,
+        "currentPage": 0,
+        "pageSize": 10,
+        "hasNext": false,
+        "hasPrevious": false
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 403,
+      "scenario": "User doesn't have ADMIN role",
+      "body": {
+        "status": "error",
+        "message": "Forbidden: You don't have permission to access this resource"
+      }
+    }
+  ],
+  "notes": [
+    "Requires ADMIN role authorization",
+    "Deleted users are not included in results (soft delete)",
+    "Default page size is 10, maximum is 100",
+    "Supports sorting by any field with asc/desc direction"
+  ]
+}
+

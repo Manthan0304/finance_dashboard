@@ -1,0 +1,94 @@
+// USER ENDPOINTS - ADMIN ONLY
+
+// ====================================================================
+// POST /users - Create New User
+// ====================================================================
+// Description: Create a new user account (ADMIN only)
+// Method: POST
+// URL: http://localhost:8080/api/users
+// Authorization: Required (ADMIN role)
+
+{
+  "name": "Create User",
+  "description": "Create a new user account",
+  "method": "POST",
+  "url": "http://localhost:8080/api/users",
+  "headers": {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "request": {
+    "email": "newuser@example.com",
+    "name": "Jane Smith",
+    "password": "SecurePass123!",
+    "role": "ANALYST"
+  },
+  "validation": {
+    "email": "Must be unique, valid email format, non-empty",
+    "name": "Non-empty, max 255 characters",
+    "password": "Min 8 chars, max 255, must include uppercase/lowercase/digit",
+    "role": "Must be one of: ADMIN, ANALYST, VIEWER"
+  },
+  "success_response": {
+    "status_code": 201,
+    "body": {
+      "status": "success",
+      "message": "User created successfully",
+      "data": {
+        "id": 2,
+        "email": "newuser@example.com",
+        "name": "Jane Smith",
+        "role": "ANALYST",
+        "status": "ACTIVE",
+        "createdAt": "2026-04-05T10:30:00Z"
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 403,
+      "scenario": "User doesn't have ADMIN role",
+      "body": {
+        "status": "error",
+        "message": "Forbidden: You don't have permission to access this resource"
+      }
+    },
+    {
+      "status_code": 409,
+      "scenario": "Email already exists",
+      "body": {
+        "status": "error",
+        "message": "Email already registered"
+      }
+    },
+    {
+      "status_code": 400,
+      "scenario": "Validation error",
+      "body": {
+        "status": "error",
+        "message": "Validation failed",
+        "errors": [
+          {
+            "field": "password",
+            "message": "Password must be at least 8 characters"
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Requires ADMIN role authorization",
+    "Email must be unique across the system",
+    "Password will be BCrypt encrypted before storage",
+    "Status defaults to ACTIVE for new users"
+  ]
+}
+

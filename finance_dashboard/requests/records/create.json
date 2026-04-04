@@ -1,0 +1,82 @@
+// FINANCIAL RECORDS ENDPOINTS - Authenticated users
+
+// ====================================================================
+// POST /records - Create Financial Record
+// ====================================================================
+// Description: Create a new financial record
+// Method: POST
+// URL: http://localhost:8080/api/records
+// Authorization: Required (any authenticated user)
+
+{
+  "name": "Create Financial Record",
+  "description": "Create a new income or expense record",
+  "method": "POST",
+  "url": "http://localhost:8080/api/records",
+  "headers": {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "request": {
+    "amount": 5000.50,
+    "type": "INCOME",
+    "category": "Salary",
+    "description": "Monthly salary payment",
+    "date": "2026-04-05"
+  },
+  "validation": {
+    "amount": "Positive number, max 2 decimal places, range: 0.01 - 999,999.99",
+    "type": "Must be INCOME or EXPENSE",
+    "category": "Non-empty, max 100 characters",
+    "description": "Optional, max 500 characters",
+    "date": "Valid date format YYYY-MM-DD, cannot be future date"
+  },
+  "success_response": {
+    "status_code": 201,
+    "body": {
+      "status": "success",
+      "message": "Record created successfully",
+      "data": {
+        "id": 1,
+        "amount": 5000.50,
+        "type": "INCOME",
+        "category": "Salary",
+        "description": "Monthly salary payment",
+        "date": "2026-04-05",
+        "createdBy": 1,
+        "createdAt": "2026-04-05T10:00:00Z"
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 400,
+      "scenario": "Validation error",
+      "body": {
+        "status": "error",
+        "message": "Validation failed",
+        "errors": [
+          {
+            "field": "amount",
+            "message": "Amount must be positive and not exceed 999999.99"
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Requires authentication",
+    "createdBy is automatically set to current user's ID",
+    "Records cannot have future dates",
+    "Amount must be positive"
+  ]
+}
+

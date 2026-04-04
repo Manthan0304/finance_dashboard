@@ -1,0 +1,105 @@
+// FINANCIAL RECORDS ENDPOINTS - Authenticated users
+
+// ====================================================================
+// GET /records - List Financial Records (with filters)
+// ====================================================================
+// Description: Retrieve financial records with advanced filtering
+// Method: GET
+// URL: http://localhost:8080/api/records
+// Authorization: Required (any authenticated user)
+
+{
+  "name": "List Financial Records",
+  "description": "Get financial records with optional filtering and pagination",
+  "method": "GET",
+  "url": "http://localhost:8080/api/records",
+  "headers": {
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "query_parameters": {
+    "page": "0 (zero-indexed page number, default: 0)",
+    "size": "10 (records per page, default: 10, max: 100)",
+    "type": "INCOME or EXPENSE (optional filter)",
+    "category": "Category name (optional, full or partial match)",
+    "startDate": "YYYY-MM-DD (optional, inclusive)",
+    "endDate": "YYYY-MM-DD (optional, inclusive)",
+    "search": "Search in description field (optional)"
+  },
+  "example_requests": [
+    "http://localhost:8080/api/records",
+    "http://localhost:8080/api/records?page=0&size=20",
+    "http://localhost:8080/api/records?type=INCOME&category=Salary",
+    "http://localhost:8080/api/records?startDate=2026-01-01&endDate=2026-04-05",
+    "http://localhost:8080/api/records?type=EXPENSE&category=Food&search=grocery"
+  ],
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "data": [
+        {
+          "id": 1,
+          "amount": 5000.50,
+          "type": "INCOME",
+          "category": "Salary",
+          "description": "Monthly salary",
+          "date": "2026-04-05",
+          "createdBy": 1,
+          "createdAt": "2026-04-05T10:00:00Z"
+        },
+        {
+          "id": 2,
+          "amount": 1500.00,
+          "type": "EXPENSE",
+          "category": "Food",
+          "description": "Grocery shopping",
+          "date": "2026-04-04",
+          "createdBy": 1,
+          "createdAt": "2026-04-04T15:30:00Z"
+        }
+      ],
+      "pagination": {
+        "totalElements": 2,
+        "totalPages": 1,
+        "currentPage": 0,
+        "pageSize": 10,
+        "hasNext": false,
+        "hasPrevious": false
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 400,
+      "scenario": "Invalid date format",
+      "body": {
+        "status": "error",
+        "message": "Invalid date format. Use YYYY-MM-DD"
+      }
+    }
+  ],
+  "filtering_examples": {
+    "get_all_income": "GET /records?type=INCOME",
+    "get_all_expenses": "GET /records?type=EXPENSE",
+    "get_salary_records": "GET /records?category=Salary",
+    "get_march_records": "GET /records?startDate=2026-03-01&endDate=2026-03-31",
+    "search_groceries": "GET /records?search=grocery",
+    "combined_filter": "GET /records?type=EXPENSE&category=Food&startDate=2026-04-01&endDate=2026-04-05"
+  },
+  "notes": [
+    "Requires authentication",
+    "Deleted records are not included",
+    "ADMIN users see all records, other users see only their own",
+    "Multiple filters work together (AND logic)",
+    "Search is case-insensitive and searches in description field"
+  ]
+}
+

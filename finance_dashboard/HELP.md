@@ -94,3 +94,88 @@ parent.
 To prevent this, the project POM contains empty overrides for these elements.
 If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
 
+## 🌱 Database Seeding (Initial Admin User)
+
+After the application starts, you may want to create an initial admin user to access the system. You have two options:
+
+### Option 1: Using psql (PostgreSQL Command Line)
+
+Connect to the database directly:
+
+```bash
+# Connect to PostgreSQL
+psql -U postgres -d finance_dashboard
+```
+
+Then insert the admin user:
+
+```sql
+INSERT INTO users 
+  (id, name, email, password, role, status, is_deleted, created_at, updated_at)
+VALUES (
+  '550e8400-e29b-41d4-a716-446655440000',
+  'Admin User',
+  'admin@example.com',
+  '$2a$10$slYQmyNdGzin7olVyhuBa.TtxMH6IqUtiHW0ResPlzm08fc7z6jsm',
+  'ADMIN',
+  'ACTIVE',
+  false,
+  NOW(),
+  NOW()
+);
+```
+
+**Credentials:**
+- Email: `admin@example.com`
+- Password: `password123`
+
+### Option 2: Using Docker
+
+If running with Docker, execute the SQL from outside the container:
+
+```bash
+# Connect to database in Docker
+docker-compose exec db psql -U postgres -d finance_dashboard
+```
+
+Then paste the INSERT statement above.
+
+### Option 3: Using the API
+
+Once you have any user account, you can use the API to create more users:
+
+```bash
+# 1. Login with admin credentials
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "admin@example.com",
+    "password": "password123"
+  }'
+
+# 2. Copy the accessToken from response
+
+# 3. Create a new user
+curl -X POST http://localhost:8080/api/users \
+  -H "Authorization: Bearer <JWT_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "newuser@example.com",
+    "name": "New User",
+    "password": "SecurePass123!",
+    "role": "ANALYST"
+  }'
+```
+
+### Verify User Creation
+
+To verify the admin user was created successfully:
+
+```sql
+SELECT * FROM users WHERE email = 'admin@example.com';
+```
+
+**Expected output:**
+```
+id                    | Admin User | admin@example.com | [bcrypt hash] | ADMIN | ACTIVE | false | [timestamp] | [timestamp]
+```

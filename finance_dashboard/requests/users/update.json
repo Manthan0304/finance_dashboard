@@ -1,0 +1,85 @@
+// USER ENDPOINTS - ADMIN ONLY
+
+// ====================================================================
+// PUT /users/{id} - Update User Information
+// ====================================================================
+// Description: Update user details (ADMIN only)
+// Method: PUT
+// URL: http://localhost:8080/api/users/{id}
+// Authorization: Required (ADMIN role)
+
+{
+  "name": "Update User",
+  "description": "Update user information",
+  "method": "PUT",
+  "url": "http://localhost:8080/api/users/{id}",
+  "headers": {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer <JWT_TOKEN>"
+  },
+  "path_parameters": {
+    "id": "User ID (numeric, required)"
+  },
+  "request": {
+    "name": "John Updated",
+    "email": "newemail@example.com"
+  },
+  "note": "Fields like role and password cannot be updated via this endpoint",
+  "success_response": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "message": "User updated successfully",
+      "data": {
+        "id": 1,
+        "email": "newemail@example.com",
+        "name": "John Updated",
+        "role": "ADMIN",
+        "status": "ACTIVE",
+        "createdAt": "2026-04-01T10:00:00Z",
+        "updatedAt": "2026-04-05T16:00:00Z"
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "status_code": 401,
+      "scenario": "Missing or invalid JWT token",
+      "body": {
+        "status": "error",
+        "message": "Unauthorized: Invalid or expired token"
+      }
+    },
+    {
+      "status_code": 403,
+      "scenario": "User doesn't have ADMIN role",
+      "body": {
+        "status": "error",
+        "message": "Forbidden: You don't have permission to access this resource"
+      }
+    },
+    {
+      "status_code": 404,
+      "scenario": "User with given ID not found",
+      "body": {
+        "status": "error",
+        "message": "User with ID 999 not found"
+      }
+    },
+    {
+      "status_code": 409,
+      "scenario": "Email already taken by another user",
+      "body": {
+        "status": "error",
+        "message": "Email already registered"
+      }
+    }
+  ],
+  "notes": [
+    "Requires ADMIN role authorization",
+    "Email must remain unique",
+    "Role and password cannot be updated via this endpoint",
+    "Use PATCH /users/{id}/status to change user status"
+  ]
+}
+
