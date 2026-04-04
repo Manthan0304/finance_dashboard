@@ -66,7 +66,7 @@ public class JwtTokenProvider {
                 .subject(subject)
                 .issuedAt(now)
                 .expiration(expiryDate)
-                .signWith(key, SignatureAlgorithm.HS512)
+                .signWith(key)
                 .compact();
     }
 
@@ -116,7 +116,7 @@ public class JwtTokenProvider {
 
     // 🔐 Secure key generation (Base64)...
     private SecretKey getSigningKey() {
-        // Treat jwtSecret as a plain text secret; ensure it's long enough in application.yml
+        // Treat jwtSecret as a plain text secret; ensure it's long enough for HS512.
         return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 

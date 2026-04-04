@@ -1,0 +1,50 @@
+spring:
+  config:
+    import: "optional:file:.env[.properties]"
+  application:
+    name: finance-dashboard
+  datasource:
+    url: "${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/finance_dashboard}"
+    username: "${SPRING_DATASOURCE_USERNAME:postgres}"
+    password: "${SPRING_DATASOURCE_PASSWORD:local-db-password-placeholder}"
+    driver-class-name: "${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.postgresql.Driver}"
+  jpa:
+    hibernate:
+      ddl-auto: "${SPRING_JPA_HIBERNATE_DDL_AUTO:update}"
+    properties:
+      hibernate:
+        dialect: "${SPRING_JPA_HIBERNATE_DIALECT:org.hibernate.dialect.PostgreSQLDialect}"
+        format_sql: "${SPRING_JPA_HIBERNATE_FORMAT_SQL:true}"
+        use_sql_comments: "${SPRING_JPA_HIBERNATE_USE_SQL_COMMENTS:true}"
+    show-sql: "${SPRING_JPA_SHOW_SQL:false}"
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: "${SERVER_PORT:8080}"
+  servlet:
+    context-path: "${SERVER_SERVLET_CONTEXT_PATH:/api}"
+
+springdoc:
+  swagger-ui:
+    path: "${SPRINGDOC_SWAGGER_UI_PATH:/docs/swagger-ui.html}"
+    operations-sorter: "${SPRINGDOC_SWAGGER_UI_OPERATIONS_SORTER:method}"
+  api-docs:
+    path: "${SPRINGDOC_API_DOCS_PATH:/docs}"
+
+logging:
+  level:
+    root: "${LOGGING_LEVEL_ROOT:INFO}"
+    com.finance: "${LOGGING_LEVEL_COM_FINANCE:DEBUG}"
+    org.hibernate.SQL: "${LOGGING_LEVEL_ORG_HIBERNATE_SQL:DEBUG}"
+  pattern:
+    console: "${LOGGING_PATTERN_CONSOLE:%d{yyyy-MM-dd HH:mm:ss} - %msg%n}"
+    file: "${LOGGING_PATTERN_FILE:%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n}"
+  file:
+    name: "${LOGGING_FILE_NAME:logs/finance-dashboard.log}"
+
+app:
+  jwt:
+    secret: "${APP_JWT_SECRET:local-jwt-secret-placeholder-change-me-local-jwt-secret-placeholder-change-me-local-jwt-secret-placeholder-change-me}"
+    expiration: "${APP_JWT_EXPIRATION:86400000}"
+    refresh-expiration: "${APP_JWT_REFRESH_EXPIRATION:604800000}"
