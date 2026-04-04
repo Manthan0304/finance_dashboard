@@ -1,5 +1,6 @@
 package com.finance.finance_dashboard.repository;
 
+import com.finance.finance_dashboard.model.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

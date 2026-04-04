@@ -1,6 +1,6 @@
 package com.finance.finance_dashboard.security;
 
-import com.finance.dashboard.model.entity.User;
+import com.finance.finance_dashboard.model.entity.User;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

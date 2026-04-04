@@ -1,10 +1,11 @@
 package com.finance.finance_dashboard.controller;
 
-import com.finance.dashboard.enums.UserStatus;
-import com.finance.dashboard.model.dto.ApiResponse;
-import com.finance.dashboard.model.dto.UserDto;
-import com.finance.dashboard.model.dto.UserRegistrationDto;
-import com.finance.dashboard.service.UserService;
+
+import com.finance.finance_dashboard.enums.UserStatus;
+import com.finance.finance_dashboard.model.dto.ApiResponse;
+import com.finance.finance_dashboard.model.dto.UserDto;
+import com.finance.finance_dashboard.model.dto.UserRegistrationDto;
+import com.finance.finance_dashboard.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;

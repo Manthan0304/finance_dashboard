@@ -1,6 +1,6 @@
 package com.finance.finance_dashboard.exception;
 
-import com.finance.dashboard.model.dto.ApiResponse;
+import com.finance.finance_dashboard.model.dto.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

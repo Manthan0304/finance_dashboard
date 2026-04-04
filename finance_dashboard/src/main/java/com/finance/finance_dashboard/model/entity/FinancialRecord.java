@@ -1,6 +1,6 @@
 package com.finance.finance_dashboard.model.entity;
 
-import com.finance.dashboard.enums.RecordType;
+import com.finance.finance_dashboard.enums.RecordType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
