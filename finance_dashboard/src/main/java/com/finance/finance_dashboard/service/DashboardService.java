@@ -2,6 +2,7 @@ package com.finance.finance_dashboard.service;
 
 import com.finance.finance_dashboard.enums.RecordType;
 import com.finance.finance_dashboard.model.dto.DashboardSummaryDto;
+import com.finance.finance_dashboard.model.dto.FinancialRecordDto;
 import com.finance.finance_dashboard.repository.FinancialRecordRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
