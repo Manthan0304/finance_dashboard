@@ -3,14 +3,14 @@ FROM maven:3.9-eclipse-temurin-17 AS builder
 
 WORKDIR /build
 
-# Copy only necessary files first (better caching)
+# Copy pom first (for caching dependencies)
 COPY pom.xml .
 RUN mvn dependency:go-offline
 
 # Copy source code
 COPY src ./src
 
-# Build jar
+# Build application
 RUN mvn clean package -DskipTests
 
 # -------- Stage 2: Runtime --------
@@ -18,13 +18,11 @@ FROM eclipse-temurin:17-jre-jammy
 
 WORKDIR /app
 
-# Copy built jar
+# Copy built JAR
 COPY --from=builder /build/target/*.jar app.jar
 
-# Render uses dynamic PORT → IMPORTANT
-ENV PORT=8080
-
+# Expose port (Render will override via PORT env)
 EXPOSE 8080
 
-# Run app with dynamic port support
-ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT}"]
+# Run application (Render compatible)
+ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT:-8080}"]
