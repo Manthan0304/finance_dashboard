@@ -1,0 +1,32 @@
+# Build artifacts
+target/
+build/
+*.class
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Version control
+.git/
+.gitignore
+
+# Environment files (don't include real secrets in image)
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+

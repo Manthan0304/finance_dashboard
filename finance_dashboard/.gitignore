@@ -46,3 +46,5 @@ Thumbs.db
 # Maven wrapper (optional)
 # =========================
 .mvn/wrapper/maven-wrapper.jar
+
+.env
