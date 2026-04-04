@@ -3,9 +3,8 @@ FROM maven:3.9-eclipse-temurin-17 AS builder
 
 WORKDIR /build
 
-# Copy from nested path (IMPORTANT FIX)
-COPY finance_dashboard/pom.xml .
-COPY finance_dashboard/src ./src
+# Copy everything from current directory
+COPY . .
 
 # Build
 RUN mvn clean package -DskipTests
