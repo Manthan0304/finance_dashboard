@@ -1,9 +1,9 @@
 package com.finance.finance_dashboard.controller;
 
-import com.finance.dashboard.model.dto.ApiResponse;
-import com.finance.dashboard.model.dto.DashboardSummaryDto;
-import com.finance.dashboard.model.dto.FinancialRecordDto;
-import com.finance.dashboard.service.DashboardService;
+import com.finance.finance_dashboard.model.dto.ApiResponse;
+import com.finance.finance_dashboard.model.dto.DashboardSummaryDto;
+import com.finance.finance_dashboard.model.dto.FinancialRecordDto;
+import com.finance.finance_dashboard.service.DashboardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
