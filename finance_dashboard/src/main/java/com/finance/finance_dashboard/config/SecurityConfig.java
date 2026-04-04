@@ -1,6 +1,6 @@
 package com.finance.finance_dashboard.config;
 
-import com.finance.dashboard.security.JwtAuthenticationFilter;
+import com.finance.finance_dashboard.security.JwtAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
