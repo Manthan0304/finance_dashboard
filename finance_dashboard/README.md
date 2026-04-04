@@ -6,24 +6,25 @@ A production-ready REST API for a comprehensive Finance Dashboard system built w
 
 ## 📋 Table of Contents
 
-1. [Project Overview](#project-overview)
-2. [Architecture & Design](#architecture--design)
-3. [Tech Stack](#tech-stack)
-4. [Database Schema](#database-schema)
-5. [Authentication & Authorization](#authentication--authorization)
-6. [API Endpoints](#api-endpoints)
-7. [Features Implemented](#features-implemented)
-8. [Validation & Error Handling](#validation--error-handling)
-9. [How to Run](#how-to-run)
-10. [API Documentation](#api-documentation)
-11. [Testing](#testing)
-12. [Assumptions](#assumptions)
-13. [Design Tradeoffs](#design-tradeoffs)
-14. [Future Improvements](#future-improvements)
-15. [Project Structure](#project-structure)
+1. [Project Overview](#toc-project-overview)
+2. [Architecture & Design](#toc-architecture-design)
+3. [Tech Stack](#toc-tech-stack)
+4. [Database Schema](#toc-database-schema)
+5. [Authentication & Authorization](#toc-authentication-authorization)
+6. [API Endpoints](#toc-api-endpoints)
+7. [Features Implemented](#toc-features-implemented)
+8. [Validation & Error Handling](#toc-validation-error-handling)
+9. [How to Run](#toc-how-to-run)
+10. [API Documentation](#toc-api-documentation)
+11. [Testing](#toc-testing)
+12. [Assumptions](#toc-assumptions)
+13. [Design Tradeoffs](#toc-design-tradeoffs)
+14. [Future Improvements](#toc-future-improvements)
+15. [Project Structure](#toc-project-structure)
 
 ---
 
+<a id="toc-project-overview"></a>
 ## 🎯 Project Overview
 
 The **Finance Dashboard Backend** is a robust REST API designed to manage financial records, user profiles, and provide analytics insights. It is built using modern Spring Boot technologies and follows enterprise-level best practices for security, scalability, and maintainability.
@@ -42,6 +43,7 @@ The **Finance Dashboard Backend** is a robust REST API designed to manage financ
 
 ---
 
+<a id="toc-architecture-design"></a>
 ## 🏗️ Architecture & Design
 
 ### Layered Architecture
@@ -89,6 +91,7 @@ The project follows a **3-layer architecture pattern**:
 
 ---
 
+<a id="toc-tech-stack"></a>
 ## ⚙️ Tech Stack
 
 | Technology | Version | Purpose |
@@ -104,10 +107,12 @@ The project follows a **3-layer architecture pattern**:
 | **Bucket4j** | 8.10.1 | Rate limiting |
 | **Lombok** | 1.18.32 | Code generation |
 | **Docker** | Latest | Containerization |
-| **Mockito** | 5.14.2 | Unit testing |
+| **JUnit 5** | 5.x | Unit and integration testing framework |
+| **Mockito** | 5.14.2 | Mocking dependencies in unit tests |
 
 ---
 
+<a id="toc-database-schema"></a>
 ## 🗄️ Database Schema
 
 ### Users Table
@@ -193,6 +198,7 @@ CREATE TABLE financial_records (
 
 ---
 
+<a id="toc-authentication-authorization"></a>
 ## 🔐 Authentication & Authorization
 
 ### Authentication Flow (JWT)
@@ -264,6 +270,7 @@ The system supports **3 role-based access levels**:
 
 ---
 
+<a id="toc-api-endpoints"></a>
 ## 📡 API Endpoints
 
 ### Base URL
@@ -755,6 +762,7 @@ Authorization: Bearer <JWT_TOKEN>
 
 ---
 
+<a id="toc-features-implemented"></a>
 ## ✨ Features Implemented
 
 ### Core Features
@@ -823,6 +831,7 @@ Authorization: Bearer <JWT_TOKEN>
 
 ---
 
+<a id="toc-validation-error-handling"></a>
 ## ⚠️ Validation & Error Handling
 
 ### Input Validation Rules
@@ -933,6 +942,7 @@ All errors follow this consistent format:
 
 ---
 
+<a id="toc-how-to-run"></a>
 ## 🚀 How to Run
 
 ### Prerequisites
@@ -1089,6 +1099,7 @@ docker-compose up
 
 ---
 
+<a id="toc-api-documentation"></a>
 ## 📖 API Documentation
 
 ### Swagger UI
@@ -1118,7 +1129,10 @@ http://localhost:8080/api/docs
 
 ---
 
+<a id="toc-testing"></a>
 ## 🧪 Testing
+
+Testing is implemented using **JUnit 5** and **Mockito**. For example, `src/test/java/com/finance/finance_dashboard/UserServiceTest.java` covers service behavior with mocked dependencies.
 
 ### Unit Tests
 
@@ -1163,6 +1177,7 @@ open target/site/jacoco/index.html
 
 ---
 
+<a id="toc-assumptions"></a>
 ## 📋 Assumptions
 
 These are important assumptions made during design and development:
@@ -1205,6 +1220,7 @@ These are important assumptions made during design and development:
 
 ---
 
+<a id="toc-design-tradeoffs"></a>
 ## ⚖️ Design Tradeoffs
 
 ### Decision 1: Soft Deletes vs Hard Deletes
@@ -1275,6 +1291,7 @@ These are important assumptions made during design and development:
 
 ---
 
+<a id="toc-future-improvements"></a>
 ## 🔮 Future Improvements
 
 ### Phase 2: Enhanced Features
@@ -1318,6 +1335,7 @@ These are important assumptions made during design and development:
 
 ---
 
+<a id="toc-project-structure"></a>
 ## 📁 Project Structure
 
 ```
